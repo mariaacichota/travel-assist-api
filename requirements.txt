@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pandas
+matplotlib
+seaborn
+jupyter
+ipykernel
+sqlalchemy
+PyJWT
+pwdlib[argon2]
+python-multipart
+python-dotenv
