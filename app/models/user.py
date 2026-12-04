@@ -1,8 +1,8 @@
-from sqlalchemy import Column, Integer, String
-from app.database.connection import Base
+from sqlmodel import SQLModel, Field
+from sqlalchemy import Column, String
 
-class User(Base):
-    __tablename__ = "users"
-    id = Column(Integer, primary_key=True, index=True)
-    username = Column(String(100), unique=True, nullable=False, index=True)
-    password_hash = Column(String(255), nullable=False)
+class User(SQLModel, table=True):
+    __tablename__ = 'users'
+    id: int | None = Field(default=None, primary_key=True)
+    username: str = Field(sa_column=Column(String(100), unique=True, nullable=False, index=True))
+    password_hash: str = Field(sa_column=Column(String(255), nullable=False))

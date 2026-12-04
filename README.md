@@ -23,47 +23,15 @@ Execute `python -m jupyter notebook` na raiz e abra `notebooks/tp1_eda.ipynb`. E
 ## Estrutura
 `app/core` configura segurança; `app/database` conecta SQLite; `app/models` contém entidades; `app/schemas` valida dados; `app/routes` contém endpoints; `scripts` contém utilitários; `notebooks` contém EDA; `data` contém dados; `docs` contém documentação; `main.py` inicia a API.
 
-
-```bash
-travel-assist-api/
-├── app/
-│   ├── __init__.py
-│   ├── core/
-│   │   ├── __init__.py
-│   │   ├── config.py
-│   │   └── security.py
-│   ├── database/
-│   │   ├── __init__.py
-│   │   └── connection.py
-│   ├── models/
-│   │   ├── __init__.py
-│   │   └── user.py
-│   ├── schemas/
-│   │   ├── __init__.py
-│   │   ├── auth.py
-│   │   └── prediction.py
-│   └── routes/
-│       ├── __init__.py
-│       ├── auth.py
-│       ├── health.py
-│       └── prediction.py
-├── data/
-│   └── README.md
-├── notebooks/
-│   └── tp1_eda.ipynb
-├── docs/
-│   ├── dataset.md
-│   └── dfd.md
-├── scripts/
-│   ├── __init__.py
-│   ├── create_user.py
-│   └── download_dataset.py
-├── .env.example
-├── .gitignore
-├── requirements.txt
-├── main.py
-└── README.md
-```
-
 ## Dataset e segurança
 Veja [dataset](docs/dataset.md) e [DFD/CIA](docs/dfd.md). O dataset Bitext Travel possui 31.658 registros informados pela fonte, licença CDLA-Sharing 1.0. Os CSVs precisam ser baixados/gerados antes da publicação. A API é destinada a desenvolvimento local; não exponha HTTP sem TLS na internet.
+
+## TP2 — Segurança e EDA avançada
+Atualize as dependências: `python -m pip install -r requirements.txt`. Execute `python -m pytest tests/ -q`. O notebook cumulativo é `notebooks/tp2_eda.ipynb`. Consulte `docs/eda_tp2.md` e `docs/zap_findings.md`.
+
+Novas rotas autenticadas: POST /reservations (body destination) e GET /reservations/{reservation_id}. O proprietário é obtido do JWT, nunca do body. O recurso de outro usuário retorna 404. O login permite cinco requisições por IP em janela móvel de 60 segundos; a sexta retorna 429. O estado fica em memória, para um único processo local. Em produção use armazenamento compartilhado, proxy confiável e limites por conta. CORS permite localhost:3000 e localhost:4200. HSTS exige HTTPS para efeito real. ENABLE_DOCS=false desativa Swagger/ReDoc/OpenAPI em produção. A documentação local tem CSP específica para os assets do Swagger.
+
+A tabela users mantém o esquema original; a tabela reservations é criada na inicialização. Faça backup do banco antes de atualizar. Os testes usam SQLite em memória e não precisam de dados reais. O modelo ML permanece placeholder.
+
+## TP3
+Execute `notebooks/tp3_regression.ipynb` após TP1. O notebook exporta métricas, distribuição e gráficos para `docs/evidence_tp3/`. Execute `python -m pytest tests/ -v` e `python -m scripts.seed_test_data`. Consulte `docs/auditoria_tp3.md`, `docs/pergunta_classificacao.md` e `docs/planejamento_t2.md`. O workflow `.github/workflows/security-tests.yml` executa testes em push e pull request. No GitHub, configure Settings > Rules > Rulesets (ou Branches > Branch protection) para exigir pull request e o check `security-tests` na main, sem bypass; o YAML sozinho não impede merge. As evidências locais e autorização do adversário ainda precisam ser preenchidas.
