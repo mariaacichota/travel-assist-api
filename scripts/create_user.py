@@ -1,4 +1,5 @@
 from getpass import getpass
+from sqlmodel import select
 from app.database.connection import Base, engine, SessionLocal
 from app.models.user import User
 from app.core.security import hash_password
@@ -11,7 +12,7 @@ def create_user():
         print("Usuário inválido ou senha com menos de 8 caracteres.")
         return
     with SessionLocal() as db:
-        if db.query(User).filter(User.username == username).first():
+        if db.exec(select(User).where(User.username == username)).first():
             print("Usuário já cadastrado.")
             return
         db.add(User(username=username, password_hash=hash_password(password)))
