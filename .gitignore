@@ -11,3 +11,6 @@ __pycache__/
 .vscode/
 
 .pytest_cache/
+
+# Transcrições podem conter informações sensíveis
+docs/evidence_tp4/agent_conversation.txt

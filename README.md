@@ -1,5 +1,5 @@
-# TravelAssist API — TP1
-Sistema de atendimento inteligente no contexto de turismo e reservas. Nesta etapa, a classificação é um placeholder.
+# TravelAssist API — TP4
+Sistema de atendimento inteligente no contexto de turismo e reservas. O endpoint /classify utiliza o modelo treinado localmente; /predict permanece como compatibilidade dos TPs anteriores.
 
 ## Instalação (PowerShell, Python 3.10+)
 ```powershell
@@ -35,3 +35,8 @@ A tabela users mantém o esquema original; a tabela reservations é criada na in
 
 ## TP3
 Execute `notebooks/tp3_regression.ipynb` após TP1. O notebook exporta métricas, distribuição e gráficos para `docs/evidence_tp3/`. Execute `python -m pytest tests/ -v` e `python -m scripts.seed_test_data`. Consulte `docs/auditoria_tp3.md`, `docs/pergunta_classificacao.md` e `docs/planejamento_t2.md`. O workflow `.github/workflows/security-tests.yml` executa testes em push e pull request. No GitHub, configure Settings > Rules > Rulesets (ou Branches > Branch protection) para exigir pull request e o check `security-tests` na main, sem bypass; o YAML sozinho não impede merge. As evidências locais e autorização do adversário ainda precisam ser preenchidas.
+
+## TP4
+Execute `notebooks/tp4_classification.ipynb` com o dataset tratado. O modelo será salvo em `artifacts/intent_classifier.joblib`; reinicie a API após treinar. Registre as versões do ambiente e use as mesmas na API. POST /classify recebe `{"text":"I want to cancel my flight"}` e exige Bearer JWT. Sem modelo, retorna 503. Execute `python -m pytest tests/ -v`. Configure OPENAI_API_KEY, OPENAI_MODEL e TRAVEL_API_URL no .env e execute `python -m scripts.travel_agent` com credenciais da própria TravelAssist. O agente usa chamadas pagas à API OpenAI; a conversa real será salva em docs/evidence_tp4/agent_conversation.txt. Log adversarial: pentest/log_parcial_tp4.md (pendente de execução autorizada). Nunca publique credenciais ou tokens.
+
+A avaliação de segurança deste pacote é restrita ao ambiente local. O endereço EduBot é apenas contextual. A conversa demonstrativa usa três turnos em inglês: reservar, alterar e cancelar voo; as respostas reais serão gravadas somente após execução.
