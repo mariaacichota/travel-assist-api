@@ -14,3 +14,8 @@ __pycache__/
 
 # Transcrições podem conter informações sensíveis
 docs/evidence_tp4/agent_conversation.txt
+
+# Memória e evidências privadas do agente
+runtime/
+docs/evidence_tp5/agent_conversation.txt
+.venv-linux/

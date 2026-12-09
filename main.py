@@ -15,7 +15,7 @@ async def lifespan(app):
 
 def create_app():
     docs = os.getenv('ENABLE_DOCS', 'true').lower() == 'true'
-    app = FastAPI(title='TravelAssist API', version='4.0.0', description='API de atendimento de turismo e reservas. Autentique-se com /auth/token; use o Bearer JWT para classificar intenções em /classify e acessar apenas suas próprias reservas.', lifespan=lifespan, docs_url='/docs' if docs else None, redoc_url='/redoc' if docs else None, openapi_url='/openapi.json' if docs else None)
+    app = FastAPI(title='TravelAssist API', version='5.0.0', description='API de atendimento de turismo e reservas. Autentique-se com /auth/token; use o Bearer JWT para classificar intenções em /classify e acessar apenas suas próprias reservas.', lifespan=lifespan, docs_url='/docs' if docs else None, redoc_url='/redoc' if docs else None, openapi_url='/openapi.json' if docs else None)
     for router in (health.router, auth.router, prediction.router, reservation.router, classification.router):
         app.include_router(router)
     @app.exception_handler(RequestValidationError)
