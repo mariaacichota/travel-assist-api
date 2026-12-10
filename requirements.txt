@@ -16,3 +16,8 @@ pytest
 httpx
 
 scikit-learn>=1.4,<2
+
+joblib
+openai-agents
+
+requests>=2.32,<3

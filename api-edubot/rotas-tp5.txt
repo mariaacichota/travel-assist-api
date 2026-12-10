@@ -1,0 +1,5 @@
+GET /health
+POST /auth/token
+POST /predict
+POST /classify
+GET /solicitacoes/{solicitacao_id}
