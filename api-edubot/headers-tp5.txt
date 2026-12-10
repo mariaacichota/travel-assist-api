@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+date: Thu, 10 Dec 2026 00:09:51 GMT
+content-length: 15
+content-type: application/json
+vary: Origin
+strict-transport-security: max-age=63072000; includeSubDomains
+x-frame-options: DENY
+x-content-type-options: nosniff
+cache-control: no-store
+content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+

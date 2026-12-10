@@ -1,0 +1,18 @@
+HTTP/2 422 
+date: Thu, 10 Dec 2026 00:50:41 GMT
+content-type: application/json
+cache-control: no-store
+cf-cache-status: DYNAMIC
+content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+rndr-id: b6fe5ebd-060f-4966
+server: cloudflare
+strict-transport-security: max-age=63072000; includeSubDomains
+vary: Origin
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-render-origin-server: Render
+cf-ray: a67841bdce0051b0-XAP
+alt-svc: h3=":443"; ma=86400
+
+{"detail":[{"type":"extra_forbidden","loc":["body","campo_extra"],"msg":"Extra inputs are not permitted"}]}

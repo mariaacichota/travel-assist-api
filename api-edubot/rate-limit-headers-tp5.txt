@@ -1,0 +1,17 @@
+HTTP/2 200 
+date: Thu, 10 Dec 2026 00:52:59 GMT
+content-type: application/json
+cache-control: no-store
+content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+rndr-id: b8c9958e-7f40-4fe1
+server: cloudflare
+strict-transport-security: max-age=63072000; includeSubDomains
+vary: Origin
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-render-origin-server: Render
+cf-cache-status: DYNAMIC
+cf-ray: a6784520cb8951bb-XAP
+alt-svc: h3=":443"; ma=86400
+
